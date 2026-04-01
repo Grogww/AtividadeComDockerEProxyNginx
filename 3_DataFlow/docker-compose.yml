@@ -1,0 +1,21 @@
+services:
+
+  api1:
+    build: .
+  api2:
+    build: .
+  api3:
+    build: .
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - api1
+      - api2
+      - api3
+
+      
